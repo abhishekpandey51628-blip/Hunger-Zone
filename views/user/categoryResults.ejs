@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        <%= category %> - Zomato
+    </title>
+    <link rel="stylesheet" href="/css/home.css">
+    <style>
+        .page-header {
+            padding: 24px 40px 0;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #f5f5f5;
+            color: #333;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .back-btn:hover {
+            background: #e8e8e8;
+            color: #e23744;
+        }
+
+        .breadcrumb {
+            font-size: 13px;
+            color: #888;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .breadcrumb a {
+            color: #e23744;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .category-hero {
+            padding: 20px 40px 10px;
+        }
+
+        .category-hero h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1c1c1c;
+            margin: 0 0 4px;
+        }
+
+        .category-hero p {
+            color: #888;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .filter-row {
+            padding: 16px 40px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .type-btn {
+            padding: 7px 20px;
+            border-radius: 20px;
+            border: 1.5px solid #ddd;
+            background: white;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-weight: 500;
+        }
+
+        .type-btn:hover {
+            border-color: #e23744;
+            color: #e23744;
+        }
+
+        .type-btn.active {
+            background: #e23744;
+            color: white;
+            border-color: #e23744;
+        }
+
+        .type-btn.veg.active {
+            background: #27ae60;
+            border-color: #27ae60;
+        }
+
+        .type-btn.nonveg.active {
+            background: #e74c3c;
+            border-color: #e74c3c;
+        }
+
+        .results-count {
+            font-size: 13px;
+            color: #888;
+            margin-left: auto;
+        }
+
+        .food-results {
+            padding: 10px 40px 60px;
+        }
+
+        .food-results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .food-result-card {
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .food-result-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .food-result-card .card-img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+        }
+
+        .food-result-card .card-img-placeholder {
+            width: 100%;
+            height: 160px;
+            background: linear-gradient(135deg, #ffeaea, #ffe0c8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+        }
+
+        .card-body {
+            padding: 14px;
+        }
+
+        .card-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1c1c1c;
+            margin: 0 0 4px;
+        }
+
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+        }
+
+        .card-price {
+            font-size: 15px;
+            font-weight: 700;
+            color: #e23744;
+        }
+
+        .food-type-dot {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 12px;
+            font-weight: 500;
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+
+        .food-type-dot.veg {
+            background: #e8f5e9;
+            color: #27ae60;
+        }
+
+        .food-type-dot.nonveg {
+            background: #fdecea;
+            color: #e74c3c;
+        }
+
+        .restaurant-tag {
+            font-size: 12px;
+            color: #888;
+            margin-top: 6px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .restaurant-tag a {
+            color: #e23744;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .restaurant-tag a:hover {
+            text-decoration: underline;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+            color: #888;
+        }
+
+        .empty-state .empty-icon {
+            font-size: 60px;
+            margin-bottom: 16px;
+        }
+
+        .empty-state h3 {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .empty-state a {
+            display: inline-block;
+            margin-top: 16px;
+            background: #e23744;
+            color: white;
+            padding: 10px 24px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+    <%- include("../partials/customerNav", { user: user || null }) %>
+
+        <div class="page-header">
+            <a href="/user/home" class="back-btn">← Back to Home</a>
+            <div class="breadcrumb">
+                <a href="/user/home">Home</a> › <span>
+                    <%= category %>
+                </span>
+            </div>
+        </div>
+
+        <div class="category-hero">
+            <h1>
+                <%= category %>
+            </h1>
+            <p id="resultsLabel">
+                <%= items.length %> item<%= items.length !==1 ? 's' : '' %> found across restaurants
+            </p>
+        </div>
+
+        <div class="filter-row">
+            <button class="type-btn active" data-type="all" onclick="filterType('all', this)">All</button>
+            <button class="type-btn veg" data-type="veg" onclick="filterType('veg', this)">Veg</button>
+            <button class="type-btn nonveg" data-type="non-veg" onclick="filterType('non-veg', this)">
+                Non-Veg</button>
+            <span class="results-count" id="countDisplay">
+                <%= items.length %> items
+            </span>
+        </div>
+
+        <div class="food-results">
+            <% if (items.length===0) { %>
+                <div class="empty-state">
+                    <div class="empty-icon">🍽️</div>
+                    <h3>No <%= category %> items found</h3>
+                    <p>Check back soon, or try a different category.</p>
+                    <a href="/">← Browse All Restaurants</a>
+                </div>
+                <% } else { %>
+                    <div class="food-results-grid" id="foodGrid">
+                        <% items.forEach(function(item) { %>
+                            <div class="food-result-card" data-type="<%= item.foodType %>">
+                                <% if (item.image) { %>
+                                    <img src="/uploads/<%= item.image %>" alt="<%= item.name %>" class="card-img">
+                                    <% } else { %>
+                                        <div class="card-img-placeholder">
+                                            <%= item.foodType==='veg' ? '🥗' : '🍗' %>
+                                        </div>
+                                        <% } %>
+                                            <div class="card-body">
+                                                <div
+                                                    style="display:flex;justify-content:space-between;align-items:flex-start;">
+                                                    <p class="card-name">
+                                                        <%= item.name %>
+                                                    </p>
+                                                    <span
+                                                        class="food-type-dot <%= item.foodType === 'veg' ? 'veg' : 'nonveg' %>">
+                                                        <%= item.foodType==='veg' ? 'Veg' : 'Non-Veg' %>
+                                                    </span>
+                                                </div>
+                                                <div class="card-meta">
+                                                    <span class="card-price">₹<%= item.price %></span>
+                                                </div>
+                                                <div class="restaurant-tag">
+                                                    <% if(item.restaurant){ %>
+
+                                                        🏪
+                                                        <a href="/user/restaurant/<%= item.restaurant._id %>">
+                                                            <%= item.restaurant.name %>
+                                                        </a>
+
+                                                        <span>• <%= item.restaurant.location %></span>
+
+                                                        <% } else { %>
+
+                                                            🏪 Restaurant not available
+
+                                                            <% } %>
+                                                </div>
+                                            </div>
+                            </div>
+                            <% }) %>
+                    </div>
+                    <% } %>
+        </div>
+
+        <script>
+            let currentType = 'all';
+
+            function filterType(type, btn) {
+                currentType = type;
+
+                // Update active button
+                document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                // Filter cards
+                const cards = document.querySelectorAll('.food-result-card');
+                let visible = 0;
+                cards.forEach(card => {
+                    const cardType = card.dataset.type;
+                    const show = type === 'all' || cardType === type;
+                    card.classList.toggle('hidden', !show);
+                    if (show) visible++;
+                });
+
+                // Update count
+                document.getElementById('countDisplay').textContent = visible + ' items';
+                document.getElementById('resultsLabel').textContent =
+                    visible + ' item' + (visible !== 1 ? 's' : '') + ' found across restaurants';
+            }
+        </script>
+        <script src="/js/home.js"></script>
+</body>
+
+</html>

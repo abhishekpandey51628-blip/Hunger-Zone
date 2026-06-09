@@ -1,0 +1,179 @@
+/* Background (optional upgrade) */
+body {
+    background: #f8f9fb;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Container */
+.form-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 50px;
+}
+
+/* Card */
+.form-card {
+    background: white;
+    padding: 30px;
+    width: 420px;
+    border-radius: 18px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.form-card:hover {
+    transform: translateY(-3px);
+}
+
+.form-card h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+/* Inputs */
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 6px;
+    color: #444;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    transition: 0.2s;
+    font-size: 14px;
+}
+
+.form-group input:focus {
+    border-color: #ff4d4d;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(255,77,77,0.1);
+}
+
+/* Food type */
+.food-type {
+    display: flex;
+    gap: 15px;
+}
+
+.food-type label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 20px;
+    border: 1px solid #ddd;
+    cursor: pointer;
+    transition: 0.2s;
+    font-size: 14px;
+}
+
+.food-type input {
+    display: none;
+}
+
+/* Selected effect */
+.food-type input:checked + span {
+    font-weight: 600;
+}
+
+.food-type label:hover {
+    background: #f5f5f5;
+}
+
+/* Veg & Non-Veg colors */
+.veg span {
+    color: green;
+}
+
+.nonveg span {
+    color: red;
+}
+
+/* Highlight selected */
+.food-type input:checked + span {
+    background: #ffeaea;
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+/* Upload box */
+.upload-box {
+    border: 2px dashed #ccc;
+    border-radius: 12px;
+    text-align: center;
+    padding: 25px;
+    cursor: pointer;
+    position: relative;
+    transition: 0.3s;
+    background: #fafafa;
+}
+
+.upload-box:hover {
+    border-color: #ff4d4d;
+    background: #fff5f5;
+}
+
+.upload-box p {
+    color: #777;
+    font-size: 14px;
+}
+
+/* Image preview */
+.upload-box img {
+    width: 100%;
+    margin-top: 10px;
+    display: none;
+    border-radius: 10px;
+    object-fit: cover;
+    max-height: 200px;
+}
+
+/* Button */
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #ff4d4d, #ff1a1a);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: 500;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255,77,77,0.3);
+}
+
+#addModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.add-modal-content {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    width: 90%;
+    max-width: 820px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+}

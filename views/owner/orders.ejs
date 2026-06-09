@@ -1,0 +1,63 @@
+<link rel="stylesheet" href="/css/ownerOrder.css">
+
+<div class="main">
+    <h2>Orders</h2>
+
+    <div class="filter-bar">
+        <button class="filter-btn active" data-status="all">All</button>
+        <button class="filter-btn" data-status="placed">Pending</button>
+        <button class="filter-btn" data-status="preparing">Preparing</button>
+        <button class="filter-btn" data-status="out_for_delivery">On the Way</button>
+        <button class="filter-btn" data-status="delivered">Delivered</button>
+    </div>
+
+    <% if (orders.length === 0) { %>
+        <div class="empty-state">
+            <h3>No orders today</h3>
+            <p>"Great things take time. Stay ready"</p>
+        </div>
+    <% } else { %>
+        <% orders.forEach(order => { %>
+            <div class="order-card" data-id="<%= order._id %>" data-status="<%= order.status %>">
+
+                <div class="top-row">
+                    <p class="customer"><%= order.customer?.name || "Customer" %></p>
+                    <span class="status <%= order.status %>">
+                        <%=
+                            order.status === "placed"           ? "Pending"    :
+                            order.status === "out_for_delivery" ? "On the Way" :
+                            order.status === "preparing"        ? "Preparing"  :
+                                                                  "Delivered"
+                        %>
+                    </span>
+                </div>
+
+                <p class="order-amount">₹<%= order.totalAmount %> &bull; <%= order.paymentMethod === 'cod' ? 'Cash on Delivery' : 'Paid Online' %></p>
+
+                <p class="items">
+                    <% order.items.forEach(item => { %>
+                        <span><%= item.name %> ×<%= item.quantity %></span>
+                    <% }) %>
+                </p>
+
+                <div class="actions">
+                    <button type="button" class="accept" <%= order.status !== "placed" ? "disabled" : "" %>>
+                        ✅ Accept
+                    </button>
+                    <button type="button" class="prepare" <%= order.status !== "preparing" ? "disabled" : "" %>>
+                        🚀 Dispatch
+                    </button>
+                    <% if (order.status === "delivered") { %>
+                        <button class="delivered-flag" disabled>✔ Delivered</button>
+                    <% } else if (order.status === "out_for_delivery") { %>
+                        <button class="deliver" disabled>📍 On the Way</button>
+                    <% } %>
+                </div>
+
+            </div>
+        <% }) %>
+    <% } %>
+</div>
+
+<div id="owner-toast" class="owner-toast hidden"></div>
+<script src="/js/order.js"></script>

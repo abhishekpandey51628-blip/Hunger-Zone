@@ -1,0 +1,119 @@
+<link rel="stylesheet" href="/css/cart.css">
+
+<!-- FIX: pass user to customerNav partial so user.name.charAt(0) doesn't throw -->
+<%- include('../partials/customerNav', {user: user || null}) %>
+
+    <div class="cart-wrapper">
+
+        <!-- Back + Title -->
+        <div class="cart-header">
+            <button onclick="history.back()" class="back-btn">←</button>
+
+            <div>
+                <h1>Your Cart</h1>
+                <h3>
+                    <%= cart ? cart.length : 0 %> items
+                </h3>
+            </div>
+        </div>
+
+        <% if(cart && cart.length > 0){ %>
+
+            <!-- Restaurant + Clear -->
+            <div class="restaurant-bar">
+                <p>From <strong>
+                        <%= cart[0].restaurantName %>
+                    </strong></p>
+                <button class="clear-btn" onclick="clearCart()">Clear Cart</button>
+            </div>
+
+            <!-- Items -->
+            <div class="cart-items">
+
+                <% cart.forEach(item=> { %>
+                    <div class="cart-card cart-control" data-id="<%= item._id %>">
+                        <!-- LEFT -->
+                        <div class="item-left">
+                            <!-- FIX: guard against missing image -->
+                            <% if(item.image && item.image !== 'No image available'){ %>
+                                <img src="/uploads/<%= item.image %>" alt="<%= item.name %>">
+                            <% } else { %>
+                                <div class="img-placeholder">🍽️</div>
+                            <% } %>
+
+                            <div>
+                                <h3>
+                                    <%= item.name %>
+                                </h3>
+                                <p>₹ <%= item.price %>
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- RIGHT -->
+                        <div class="item-right">
+                            <div class="qty-box">
+                                <button class="minus-btn">-</button>
+                                <span class="qty" id="qty-<%= item._id %>">
+                                    <%= item.quantity %>
+                                </span>
+                                <button class="plus-btn">+</button>
+                            </div>
+
+                            <button class="remove-btn" onclick="removeItem('<%= item._id %>')">
+                                Remove
+                            </button>
+                        </div>
+
+                    </div>
+                <% }) %>
+
+            </div>
+
+            <!-- Summary -->
+            <div class="summary-box">
+
+                <h3>Order Summary</h3>
+
+                <p>Subtotal <span id="subtotal">₹0</span></p>
+                <p>Tax & Charges (5%) <span id="tax">₹0</span></p>
+                <p>Delivery <span id="delivery">₹0</span></p>
+                <hr>
+
+                <h2>Total <span id="total">₹0</span></h2>
+
+                <!-- Payment Mode -->
+                <div class="payment-box">
+                    <label>
+                        <input type="radio" name="payment" id="pay-cod" value="cod" checked>
+                        Cash on Delivery
+                    </label>
+
+                    <label>
+                        <input type="radio" name="payment" id="pay-online" value="online">
+                        Pay Online (Razorpay)
+                    </label>
+
+                    <button class="place-order-btn" id="place-order-btn" onclick="handlePlaceOrder()">
+                        Place Order
+                    </button>
+                </div>
+
+                <form id="cod-form" action="/cart/order/place" method="POST" style="display: none">
+                    <input type="hidden" name="payment" value="cod">
+                </form>
+            </div>
+
+        <% } else { %>
+
+            <div class="empty-cart">
+                <h3>Your cart is empty 🛒</h3>
+                <p>Add items to get started</p>
+                <img src="/images/emptyCart.jpg" alt="Empty Cart">
+            </div>
+
+        <% } %>
+
+    </div>
+
+    <script src="/js/cart.js"></script>

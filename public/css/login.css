@@ -1,0 +1,132 @@
+ * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+           
+        }
+
+        .video-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+
+        
+        .overlay {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: -1;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+             background-image: url('../images/hero.jpg');
+     background-size: cover;
+     background-position: center;
+        }
+
+    
+        .container {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            padding: 28px;
+            border-radius: 16px;
+            width: 360px;
+            color: white;
+            text-align: center;
+            box-shadow: 0 10px 36px rgba(0,0,0,0.35);
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+      
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 6px;
+            border: none;
+            outline: none;
+            background: rgba(255,255,255,0.9);
+        }
+
+        input:focus {
+            border: 2px solid #e23744;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #e23744;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #c92d3a;
+        }
+
+        a {
+            display: block;
+            margin-top: 15px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+       
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #e23744;
+            margin-bottom: 10px;
+        }
+
+        #error {
+     margin-top: 10px;
+     margin-bottom: 10px;
+     padding: 10px;
+
+     background-color: rgba(255, 0, 0, 0.1);
+     
+     color: #ff4d4d;
+     
+
+     border: 1px solid #ff4d4d;
+     border-radius: 5px;
+
+     font-size: 14px;
+     font-weight: 500;
+
+     text-align: center;
+
+     display: none;
+    transition: all 0.3s ease;
+    opacity: 0;
+ }
+
+  #error.show{
+    display: block;
+    opacity:1;
+ }

@@ -1,0 +1,167 @@
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 40px;
+    background: white;
+    border-bottom: 1px solid #eee;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Logo */
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #ff4d4d;
+}
+
+/*  SEARCH */
+.search-box {
+    display: flex;
+    gap: 10px;
+    flex: 1;
+    margin: 0 30px;
+}
+
+.search-box input {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    outline: none;
+    width: 100%;
+}
+
+/* Right side */
+.right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Buttons */
+.btn {
+    text-decoration: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    color: #333;
+    border: 1px solid #ddd;
+}
+
+.signup {
+    background: #ff4d4d;
+    color: white;
+    border: none;
+}
+
+/* Panels 
+.owner-panel {
+    display: flex;
+    flex-direction: column;
+    font-size: 14px;
+} */
+ .profile-container{
+    position:relative;
+    display:inline-block;
+ }
+ 
+ .avatar{
+    width:40px;
+     height: 40px;
+    background: #ff4d4d;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    cursor: pointer;
+ }
+
+ .dropdown {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 50px;
+    background: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+
+.dropdown a {
+    display: block;
+    padding: 10px 20px;
+    text-decoration: none;
+    color: black;
+}
+
+.dropdown a:hover {
+    background: #f2f2f2;
+}
+
+
+
+/*  MENU*/
+.menu {
+    display: flex;
+    gap: 30px;
+    padding: 12px 40px;
+    background: #fafafa;
+    border-bottom: 1px solid #eee;
+}
+
+.menu a {
+    text-decoration: none;
+    color: #555;
+    font-weight: 500;
+}
+
+.menu a:hover {
+    color: #ff4d4d;
+}
+.profile-container {
+    position: relative;
+    cursor: pointer;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    background: #ff4d4d;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.dropdown {
+    position: absolute;
+    right: 0;
+    top: 50px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    display: none;
+    min-width: 150px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.dropdown a {
+    display: block;
+    padding: 10px;
+    text-decoration: none;
+    color: black;
+}
+
+.dropdown a:hover {
+    background: #f5f5f5;
+}
+.dropdown {
+    transition: 0.3s;
+}

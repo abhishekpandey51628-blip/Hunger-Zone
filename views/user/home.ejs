@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zomato Home</title>
+    <link rel="stylesheet" href="/css/home.css">
+</head>
+
+<body>
+    <%- include("../partials/customerNav",{user:user|| null}) %>
+
+        <section class="hero">
+            <div class="hero-slides">
+                <div class="slide active" style="background-image: url('/images/hero.jpg')"></div>
+                <div class="slide" style="background-image: url('/images/hero2.jpg')"></div>
+                <div class="slide" style="background-image: url('/images/hero3.jpg')"></div>
+            </div>
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="title-line active">Discover the best food<br>near you</span>
+                    <span class="title-line">Fresh meals delivered<br>to your door</span>
+                    <span class="title-line">Explore cuisines from<br>around the world</span>
+                </h1>
+                <p class="hero-subtitle">
+                    <span class="sub-line active">From smoky biryanis to silky desserts</span>
+                    <span class="sub-line">Hot, fresh &amp; on time — every time</span>
+                    <span class="sub-line">Pizza, sushi, burgers &amp; so much more</span>
+                </p>
+
+                <form action="/search" method="GET" class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" name="search" placeholder="Search dishes...">
+                    <button type="submit">Search</button>
+                </form>
+            </div>
+            <div class="slide-dots">
+                <span class="dot active" data-index="0"></span>
+                <span class="dot" data-index="1"></span>
+                <span class="dot" data-index="2"></span>
+            </div>
+        </section>
+
+        <!-- ===== FOOD VIDEO SECTION ===== -->
+        <section class="video-section">
+            <div class="video-section-inner">
+                <div class="video-text">
+                    <span class="video-tag">🎬 Food Stories</span>
+                    <h2>Watch. Crave. Order.</h2>
+                    <p>Get a taste before you order — explore the flavours, techniques, and stories behind the dishes you love.</p>
+                    <div class="video-pills">
+                        <button class="pill active" onclick="switchVideo(this,'https://videos.pexels.com/video-files/3195394/3195394-uhd_2560_1440_25fps.mp4')">🍕 Italian</button>
+                        <button class="pill" onclick="switchVideo(this,'https://videos.pexels.com/video-files/4253925/4253925-uhd_2732_1440_25fps.mp4')">🍜 Asian</button>
+                        <button class="pill" onclick="switchVideo(this,'https://videos.pexels.com/video-files/3191782/3191782-uhd_2560_1440_25fps.mp4')">🍔 Grills</button>
+                        <button class="pill" onclick="switchVideo(this,'https://videos.pexels.com/video-files/4051215/4051215-uhd_2732_1440_25fps.mp4')">🍰 Desserts</button>
+                    </div>
+                </div>
+                <div class="video-frame-wrap">
+                    <video id="foodVideo" autoplay muted loop playsinline>
+                        <source src="https://videos.pexels.com/video-files/3195394/3195394-uhd_2560_1440_25fps.mp4" type="video/mp4">
+                    </video>
+                    <div class="video-overlay-text">
+                        <span>🍽️ Fresh &amp; Delicious</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ===== END VIDEO SECTION ===== -->
+
+        <section class="categories">
+            <div class="category-list">
+                <a href="/search?search=pizza" class="chip">🍕 Pizza</a>
+                <a href="/search?search=burger" class="chip">🍔 Burgers</a>
+                <a href="/search?search=sweets" class="chip">🍮 Sweets</a>
+                <a href="/search?search=drinks" class="chip">🥤 Drinks</a>
+                <a href="/search?search=noodles" class="chip">🍜 Noodles</a>
+                <a href="/search?search=desserts" class="chip">🍰 Desserts</a>
+            </div>
+        </section>
+
+        <% if(categoryItems && categoryItems.length > 0){ %>
+            <section class="trending-section">
+                <h2><%= selectedCategory %> items</h2>
+                <div class="trending-grid">
+                    <% categoryItems.forEach(item=> { %>
+                        <div class="food-card">
+                            <img src="/uploads/<%= item.image %>">
+                            <div class="food-info">
+                                <h3><%= item.name %></h3>
+                                <p>₹<%= item.price %></p>
+                                <p><%= item.restaurant.name %></p>
+                            </div>
+                            <a href="/user/restaurant/<%= item.restaurant._id %>">Order Now</a>
+                        </div>
+                    <% }) %>
+                </div>
+            </section>
+        <% } %>
+
+        <section class="restaurant-section" id="restaurants">
+            <div class="section-header">
+                <div>
+                    <h2>Top restaurants near you</h2>
+                    <p class="section-sub">
+                        <%= restaurants.length %> place<%= restaurants.length !== 1 ? 's' : '' %> to explore
+                    </p>
+                </div>
+            </div>
+
+            <div class="filter-bar">
+                <button class="filter-btn active" onclick="sortRestaurants('relevance', this)">Relevance</button>
+                <button class="filter-btn" onclick="sortRestaurants('veg', this)">🌿 Pure Veg</button>
+            </div>
+
+            <% if (restaurants.length === 0) { %>
+                <div class="empty-state">
+                    <div class="empty-icon">🍽️</div>
+                    <h3>No restaurants yet</h3>
+                    <% if(user && user.role === 'owner'){ %>
+                        <p>Be the first to add your restaurant!</p>
+                        <a href="/owner/dashboard" class="btn-add-rest">Add Restaurant</a>
+                    <% } else { %>
+                        <p>Check back soon, restaurants are coming!</p>
+                    <% } %>
+                </div>
+            <% } else { %>
+                <div class="restaurant-grid">
+                    <% restaurants.forEach(function(r) {
+                        var now = new Date();
+                        var hm  = now.getHours() * 60 + now.getMinutes();
+                        var op  = (r.openTime  || '00:00').split(':');
+                        var cp  = (r.closeTime || '23:59').split(':');
+                        var omin = parseInt(op[0]) * 60 + parseInt(op[1] || 0);
+                        var cmin = parseInt(cp[0]) * 60 + parseInt(cp[1] || 0);
+                        var isOpenNow;
+                        if (omin <= cmin) {
+                            isOpenNow = hm >= omin && hm <= cmin;
+                        } else {
+                            isOpenNow = hm >= omin || hm <= cmin;
+                        }
+                        var finalStatus = (r.isOpen !== false) && isOpenNow;
+                    %>
+
+                        <% if(finalStatus) { %>
+                            <a href="/user/restaurant/<%= r._id %>" class="rest-card">
+                        <% } else { %>
+                            <div class="rest-card disabled">
+                        <% } %>
+
+                            <div class="rest-img-wrap">
+                                <% if (r.image) { %>
+                                    <img src="/uploads/<%= r.image %>" alt="<%= r.name %>" class="rest-img">
+                                <% } else { %>
+                                    <div class="rest-img-placeholder">🍴</div>
+                                <% } %>
+                                <span class="rest-badge <%= finalStatus ? 'open' : 'closed' %>">
+                                    <%= finalStatus ? 'Open Now' : 'Closed' %>
+                                </span>
+                            </div>
+
+                            <div class="rest-info">
+                                <div class="rest-top">
+                                    <h3 class="rest-name"><%= r.name %></h3>
+                                    <span class="rest-rating">4.2 ⭐</span>
+                                </div>
+                                <p class="rest-cuisine"><%= r.cuisine %></p>
+                                <div class="rest-meta">
+                                    <span>📍 <%= r.location %></span>
+                                    <span>🕐 <%= r.openTime %> – <%= r.closeTime %></span>
+                                </div>
+                            </div>
+
+                        <% if(finalStatus) { %>
+                            </a>
+                        <% } else { %>
+                            </div>
+                        <% } %>
+
+                    <% }) %>
+                </div>
+            <% } %>
+        </section>
+
+        <section class="trending-section">
+            <div class="section-header">
+                <h2>Trending Dishes</h2>
+                <p class="section-sub">Popular picks from top restaurants</p>
+            </div>
+
+            <% if(trendingItems && trendingItems.length > 0){ %>
+                <div class="trending-grid">
+                    <% trendingItems.forEach(item=> { %>
+                        <div class="trend-card">
+                            <% if(item.image){ %>
+                                <img src="/uploads/<%= item.image %>" alt="<%= item.name %>">
+                            <% } else { %>
+                                <div class="img-placeholder">🍽️</div>
+                            <% } %>
+                            <div class="trend-info">
+                                <h3><%= item.name %></h3>
+                                <p>₹<%= item.price %></p>
+                                <button type="button" class="add-btn" onclick="addToCart('<%= item._id %>')">Add</button>
+                            </div>
+                        </div>
+                    <% }) %>
+                </div>
+            <% } else { %>
+                <p class="empty">No trending items right now</p>
+            <% } %>
+        </section>
+
+        <!-- FIX: cart.js must be included BEFORE home.js so that
+             updateCartBar() and syncCartUI() are defined when home.js calls them -->
+        <script src="/js/toast.js"></script>
+        <script src="/js/cart.js"></script>
+        <script src="/js/home.js"></script>
+        <script>
+            function switchVideo(btn, src) {
+                document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+                btn.classList.add('active');
+                const vid = document.getElementById('foodVideo');
+                vid.src = src;
+                vid.load();
+                vid.play();
+            }
+        </script>
+        <script>
+            function sortRestaurants(type, btn) {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                if (type === 'veg') {
+                    window.location.href = '/search?search=veg';
+                }
+            }
+        </script>
+</body>
+</html>

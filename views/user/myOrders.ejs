@@ -1,0 +1,130 @@
+<link rel="stylesheet" href="/css/custOrder.css">
+<!-- FIX: pass user variable to customerNav partial, otherwise user.name.charAt(0) throws -->
+<%- include('../partials/customerNav', {user: user || null}) %>
+
+    <div class="orders-wrapper">
+
+    <div class="order-header">
+        <h1>My Orders</h1>
+        <p class="sub-text">Track active orders</p>
+    </div>
+
+    <% if (orders && orders.length > 0) { %>
+
+        <% orders.forEach(order => { %>
+
+            <div class="order-wrapper">
+
+                <!-- TOGGLE -->
+                <input type="checkbox"
+                       id="toggle-<%= order._id %>"
+                       class="toggle-checkbox">
+
+                <!-- CARD -->
+                <div class="order-card">
+
+                    <!-- TOP -->
+                    <div class="order-top">
+                        <div>
+                            <span class="order-id">
+                                #<%= order._id.toString().slice(-6) %>
+                            </span>
+
+                            <span class="order-status <%= order.status %>">
+                                <%= order.status.replaceAll("_", " ") %>
+                            </span>
+                        </div>
+
+                        <strong>₹<%= order.totalAmount %></strong>
+                    </div>
+
+                    <!-- RESTAURANT -->
+                    <div class="restaurant-name">
+                        <%= order.restaurant?.name || "Restaurant" %>
+                    </div>
+
+                    <!-- META -->
+                    <div class="order-meta">
+                        <%= order.items.length %> items •
+                        <%= order.items.map(i => i.name).join(", ") %>
+                    </div>
+
+                    <!-- ACTIONS -->
+                    <div class="order-actions">
+
+                        <button class="track-btn"
+                                onclick="trackOrder('<%= order._id %>')">
+                            Track Order
+                        </button>
+
+                        <label for="toggle-<%= order._id %>" class="view-details">
+                            View Details
+                        </label>
+
+                    </div>
+
+                    <!-- DETAILS -->
+                    <div class="order-details">
+
+                        <% let subtotal = 0; %>
+
+                        <% order.items.forEach(item => { %>
+                            <% subtotal += item.price * item.quantity; %>
+
+                            <div class="details-row">
+                                <span>
+                                    <%= item.quantity %> x <%= item.name %>
+                                </span>
+                                <span>
+                                    ₹<%= item.price * item.quantity %>
+                                </span>
+                            </div>
+                        <% }) %>
+
+                        <% let tax = Math.round(subtotal * 0.05); %>
+                        <% let delivery = order.deliveryCharge || 0; %>
+
+                        <div class="details-row">
+                            <span>Subtotal</span>
+                            <span>₹<%= subtotal %></span>
+                        </div>
+
+                        <div class="details-row">
+                            <span>Taxes</span>
+                            <span>₹<%= tax %></span>
+                        </div>
+
+                        <div class="details-row">
+                            <span>Delivery</span>
+                            <span>
+                                <%= delivery === 0 ? "FREE" : "₹" + delivery %>
+                            </span>
+                        </div>
+
+                        <div class="details-row total">
+                            <span>Total Paid</span>
+                            <span>
+                                ₹<%= subtotal + tax + delivery %>
+                            </span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        <% }) %>
+
+    <% } else { %>
+
+        <div class="empty-orders">
+            <h3>No orders yet</h3>
+            <p>Start ordering now</p>
+        </div>
+
+    <% } %>
+
+</div>
+
+    <script src="/js/trackOrder.js"></script>

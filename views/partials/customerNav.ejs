@@ -1,0 +1,45 @@
+<link rel="stylesheet" href="/css/custNav.css">
+<nav class="navbar">
+    <div class="left">
+
+        <a href="<%= user && user.role === 'customer' ? '/user/home' : '/login' %>" class="logo">
+            <div class="logo-icon">🍕</div>
+            Zomato
+        </a>
+
+        <div class="location">
+            <span>📍</span>
+            <!-- FIX: guard against null user — toUpperCase() on null throws TypeError -->
+            <%= user && user.location ? user.location.toUpperCase() : "Your Location" %>
+        </div>
+        <div class="nav-links">
+            <a href="/user/home" class="nav-link active">Home</a>
+        </div>
+    </div>
+    <div class="right">
+        <% if(!user){ %>
+            <a href="/login">Login</a>
+            <a href="/register">Sign Up</a>
+        <% } else { %>
+            <!-- My Orders -->
+            <a href="/cart/orders" class="nav-link">My Orders</a>
+            <!-- Cart -->
+            <a href="/cart" class="nav-link">Cart</a>
+            <!-- Profile -->
+            <div class="profile-wrapper">
+                <div class="profile" onclick="toggleProfileMenu()">
+                    <%= user.name.charAt(0).toUpperCase() %>
+                </div>
+                <div id="profile-menu" class="profile-menu hidden">
+                    <a href="/auth/logout" class="logout-btn">Logout</a>
+                </div>
+            </div>
+        <% } %>
+    </div>
+</nav>
+
+<% if(user && user.role === 'customer') { %>
+    <div id="notification-box" class="notification-box hidden"></div>
+<% } %>
+
+<script src="/js/custNav.js"></script>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Error</title>
+    <link rel="stylesheet" href="/css/error.css">
+</head>
+
+<body>
+
+    <div class="error-container">
+
+        <h1>Something went wrong</h1>
+
+        <p class="error-message">
+            <%= message || "Unexpected error occurred" %>
+        </p>
+
+        <div class="actions">
+            <% if(user && user.role === "owner") { %>
+                <a href="/owner/dashboard" class="btn">Go to Dashboard</a>
+
+            <% } else if(user && user.role === "delivery") { %>
+                <a href="/delivery/dashboard" class="btn">Go to Dashboard</a>
+
+            <% } else { %>
+                <a href="/" class="btn">Go to Home</a>
+            <% } %>
+
+            <button onclick="history.back()" class="btn secondary">
+                Go Back
+            </button>
+        </div>
+
+    </div>
+
+</body>
+</html>

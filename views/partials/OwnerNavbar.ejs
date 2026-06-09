@@ -1,0 +1,27 @@
+<link rel="stylesheet" href="/css/ownerNavbar.css">
+
+<nav class="owner-navbar">
+    <% if (user) { %>
+    <h2>Welcome back <%= user.name %>, to Zomato</h2>
+<% } else { %>
+    <h2>Welcome to Zomato</h2>
+<% } %>
+
+    <div class="center">
+        <a href="/owner/dashboard">Dashboard</a>
+        <a href="/owner/orders">Orders</a>
+        <a href="/owner/profile">Profile</a>
+    </div>
+
+    <div class="right">
+        <div class="avatar" onclick="toggleDropdown()">
+            <%= (user?.name?.charAt(0) || "U").toUpperCase() %>
+        </div>
+
+        <div class="dropdown" id="dropdownMenu">
+            <p><%= user.name %></p>
+            <a href="/auth/logout" class="btn-logout">Logout</a>
+        </div>
+    </div>
+</nav>
+<script src="/js/dropdown.js"></script>

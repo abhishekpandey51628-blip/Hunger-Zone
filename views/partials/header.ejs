@@ -1,0 +1,50 @@
+<head>
+    <link rel="stylesheet" href="/css/header.css">
+    <script src="/js/headerEjs.js" defer></script>
+</head>
+    <nav class="navbar">
+        <div class="logo">Zomato</div>
+
+        <!-- <%if(!user||user.role==="customer"){%>
+            <div class="search-box">
+                <form action="/" method="GET" style="display:flex; gap:10px">
+                    <input type="text" placeholder=" Enter Location">
+                    <input type="text" id="searchInput" name="search" placeholder="Search restaurant..."
+                        value="<%= typeof search !== 'undefined' ? search : '' %>"
+                        style="padding:8px; border-radius:6px; border:1px solid #ccc; width:200px;">
+                    <button type="submit"
+                        style="padding:8px 12px; background:#ff4d4d; color:white; border:none; border-radius:6px;">
+                        Search
+                    </button>
+                </form>
+
+            </div>
+            <%}%> -->
+<!-- 
+                <div class="right">
+                    <%if(!user){%>
+                        <a href="/login" class="btn">Login</a>
+                        <a href="/register" class="btn signup">Sign Up</a>
+                        <%} else {%>
+                            <div class="profile-container">
+                                <div class="avatar" onclick="toggleDropdown()">
+                                    <%= user.name.charAt(0).toUpperCase() %>
+                                </div>
+
+                                <div class="dropdown" id="dropdownMenu">
+                                    <p style="padding:8px;">
+                                        <%= user.name %> (<%= user.role %>)
+                                    </p>
+                                    <a href="/logout">Logout</a>
+                                </div>
+                            </div>
+                            <% } %>
+
+                </div> -->
+    </nav>
+    <% if(!user || user.role === "owner") { %>
+
+  <%- include("../partials/ownerNavbar") %>
+
+<% } %>
+

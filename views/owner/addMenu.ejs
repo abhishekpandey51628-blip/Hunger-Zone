@@ -1,0 +1,70 @@
+<div class="modal-header">
+    <h2>Add Menu Item</h2>
+    <span class="close" onclick="closeAddModal()">✕</span>
+</div>
+<p class="sub-text">Add a new dish to your restaurant menu</p>
+
+<div class="form-container">
+    <form id="addMenuForm" enctype="multipart/form-data">
+
+        <!-- LEFT -->
+        <div class="left-section">
+            <div class="form-group">
+                <label>Item Name</label>
+                <input type="text" name="name" placeholder="e.g. Paneer Butter Masala" required>
+            </div>
+
+            <div class="row">
+                <div class="form-group">
+                    <label>Price</label>
+                    <input type="number" name="price" placeholder="₹ 250" required>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <input type="text" name="category" placeholder="e.g. Main Course">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Food Type</label>
+                <div class="food-type">
+                    <label class="veg">
+                        <input type="radio" name="foodType" value="veg" required>
+                        <span> Veg</span>
+                    </label>
+                    <label class="nonveg">
+                        <input type="radio" name="foodType" value="non-veg">
+                        <span> Non-Veg</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="availability-box">
+                <div>
+                    <strong>Availability</strong>
+                    <p>Enable this item for customers to order</p>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" name="isAvailable" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="right-section">
+            <div class="upload-card" onclick="document.getElementById('imageInput').click()">
+                <div class="upload-icon">☁</div>
+                <p>Click to upload image</p>
+                <small>PNG, JPG, GIF, WebP (Max 5MB)</small>
+                <img id="preview" src="" style="display:none; width:100%; margin-top:10px; border-radius:10px;" />
+            </div>
+            <input type="file" id="imageInput" name="image" accept="image/png,image/jpeg,image/jpg,image/gif,image/webp,image/svg+xml,image/bmp" hidden
+                onchange="previewImage(event)">
+
+            <button type="submit" class="submit-btn">Add to Menu</button>
+            <button type="button" class="cancel-btn" onclick="closeAddModal()">Cancel</button>
+        </div>
+
+    </form>
+</div>

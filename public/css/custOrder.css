@@ -1,0 +1,169 @@
+/* Wrapper */
+.orders-wrapper {
+    max-width: 850px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* Header */
+.sub-text {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+/* 🧾 Order Wrapper (IMPORTANT FIX) */
+.order-wrapper {
+    margin-bottom: 18px;
+}
+
+/* 🧾 Order Card */
+.order-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    transition: 0.2s ease;
+    overflow: hidden;
+}
+
+.order-card:hover {
+    transform: translateY(-2px);
+}
+
+/* 🔝 Top Row */
+.order-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.order-id {
+    font-weight: 600;
+}
+
+/* Status */
+.order-status {
+    margin-left: 10px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+/* Status colors */
+.placed { background: #fff3cd; color: #856404; }
+.preparing { background: #d1ecf1; color: #0c5460; }
+.out_for_delivery { background: #ffe5b4; color: #a15c00; }
+.delivered { background: #d4edda; color: #155724; }
+
+/* Restaurant */
+.restaurant-name {
+    font-weight: 600;
+    margin-top: 10px;
+    font-size: 16px;
+}
+
+.order-meta {
+    font-size: 13px;
+    color: #777;
+    margin-top: 4px;
+}
+
+/* Actions */
+.order-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+}
+
+/* Track button */
+.track-btn {
+    background: #E23744;
+    color: white;
+    border: none;
+    padding: 7px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.track-btn:hover {
+    background: #c8212d;
+}
+
+/* View details */
+.view-details {
+    color: #E23744;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    position: relative;
+}
+
+/* Arrow */
+.view-details::after {
+    content: " ▼";
+    font-size: 12px;
+    transition: 0.2s;
+}
+
+/* Checkbox hidden */
+.toggle-checkbox {
+    display: none;
+}
+
+/* 🔽 DETAILS BOX */
+.order-details {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    background: #fafafa;
+    border-radius: 10px;
+    padding: 0 14px;
+    transition: all 0.35s ease;
+}
+
+/* ✅ ONLY THIS ORDER OPENS */
+.toggle-checkbox:checked + .order-card .order-details {
+    max-height: 500px;
+    opacity: 1;
+    margin-top: 15px;
+    padding: 14px;
+}
+
+/* Arrow rotate ONLY THIS ORDER */
+.toggle-checkbox:checked + .order-card .order-actions .view-details::after {
+    content: " ▲";
+}
+
+/* Rows */
+.details-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    margin: 6px 0;
+}
+
+/* Divider */
+.details-row:not(:last-child) {
+    border-bottom: 1px dashed #eee;
+    padding-bottom: 6px;
+}
+
+/* Total */
+.total {
+    font-weight: bold;
+    margin-top: 10px;
+    font-size: 15px;
+}
+
+/* Empty state */
+.empty-orders {
+    text-align: center;
+    margin-top: 50px;
+    color: #777;
+}

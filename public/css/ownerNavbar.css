@@ -1,0 +1,88 @@
+.owner-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #d62300; /* zomato red */
+    padding: 12px 20px;
+    color: white;
+}
+
+.owner-navbar .center {
+    display: flex;
+    gap: 20px;
+}
+
+.owner-navbar .center a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.owner-navbar .center a:hover {
+    text-decoration: underline;
+}
+.owner-navbar .right {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.owner-navbar .avatar {
+    width: 34px;            
+    height: 34px;
+    border-radius: 50%;
+    
+    background: #e23744;      
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 14px;         
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.owner-navbar .dropdown{
+    position: absolute;
+    top: 55px;
+    right: 0;
+    background: white;
+    color: black;
+    border-radius: 8px;
+    width: 160px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    display: none;
+    flex-direction: column;
+    padding: 10px;
+    z-index: 100;
+}
+.owner-navbar .dropdown p {
+    margin: 0;
+    font-weight: bold;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #eee;
+}
+
+.owner-navbar .dropdown a {
+    text-decoration: none;
+    color: #d62300;
+    padding: 8px 0;
+}
+
+.owner-navbar .dropdown a:hover {
+    background: #f5f5f5;
+}
+
+.owner-navbar .dropdown.show {
+    display: flex;
+}
+
+.owner-navbar .avatar:hover {
+    transform: scale(1.08);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}

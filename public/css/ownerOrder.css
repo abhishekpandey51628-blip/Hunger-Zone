@@ -1,0 +1,219 @@
+/* GLOBAL */
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f5f7fb;
+}
+
+/* MAIN */
+.main {
+    width: 80%;
+    margin: auto;
+    padding: 20px;
+}
+
+.main h2 {
+    font-size: 26px;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 20px;
+}
+
+/* FILTER BAR */
+.filter-bar {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.filter-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 20px;
+    background: #e5e7eb;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.filter-btn.active {
+    background: #6366f1;
+    color: white;
+}
+
+.filter-btn:hover {
+    background: #4f46e5;
+    color: white;
+}
+
+/* ORDER CARD */
+.order-card {
+    background: #fff;
+    padding: 18px;
+    margin-bottom: 15px;
+    border-radius: 14px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: 0.2s;
+}
+
+.order-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* TOP ROW */
+.top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* CUSTOMER */
+.customer {
+    font-size: 17px;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+/* ITEMS */
+.items {
+    font-size: 14px;
+    color: #6b7280;
+    margin: 5px 0;
+}
+
+.items span {
+    display: inline-block;
+    margin-right: 6px;
+}
+
+/* STATUS BADGE */
+.status {
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+}
+
+/* STATUS COLORS */
+.status.placed {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status.preparing {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.status.out_for_delivery {
+    background: #e0e7ff;
+    color: #3730a3;
+}
+
+.status.delivered {
+    background: #dcfce7;
+    color: #166534;
+}
+
+/* BUTTONS */
+.actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.actions button {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.actions button:hover {
+    transform: translateY(-1px);
+    opacity: 0.9;
+}
+
+/* BUTTON COLORS */
+.accept {
+    background: #10b981;
+    color: white;
+}
+
+.prepare {
+    background: #3b82f6;
+    color: white;
+}
+
+/* Owner should NOT use deliver button */
+.deliver {
+    background: #9ca3af;
+    color: white;
+    cursor: not-allowed;
+}
+
+/* Delivered Flag */
+.delivered-flag {
+    background: #22c55e;
+    color: white;
+    cursor: not-allowed;
+}
+
+/* DISABLED STATE */
+.actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* EMPTY STATE */
+.empty-state {
+    text-align: center;
+    margin-top: 50px;
+    color: #777;
+}
+
+.empty-state img {
+    width: 200px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    margin: 20px 0;
+    opacity: 0.7;
+}
+
+.empty-state h3 {
+    margin-top: 20px;
+    font-size: 22px;
+}
+
+.empty-state p {
+    font-style: italic;
+    margin-top: 5px;
+}
+/* ── TOAST ── */
+.owner-toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #fff;
+    z-index: 9999;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+    transition: opacity 0.3s;
+    font-family: 'Inter', sans-serif;
+}
+.owner-toast.toast-success { background: #1c1c1c; }
+.owner-toast.toast-error   { background: #dc2626; }
+.owner-toast.hidden        { display: none; }
+
+/* Order amount line */
+.order-amount {
+    font-size: 13px;
+    color: #6b7280;
+    margin: 4px 0 6px;
+}

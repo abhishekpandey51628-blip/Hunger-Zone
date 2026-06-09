@@ -1,0 +1,178 @@
+<div class="container">
+
+    <% if(!restaurant){ %>
+        <div class="setup-box">
+            <h2>Complete Your Restaurant Setup</h2>
+            <p>Add your restaurant to start receiving orders</p>
+            <a href="/owner/add-restaurant" class="btn">Complete Setup</a>
+        </div>
+    <% } else { %>
+
+        <!-- Restaurant Info -->
+        <div class="restaurant-info">
+            <h1><%= restaurant.name %></h1>
+            <p><%= restaurant.cuisine %> • <%= restaurant.location %></p>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="cards">
+            <div class="card">
+                <p>Total Orders</p>
+                <h2><%= totalOrders %></h2>
+            </div>
+            <div class="card">
+                <p>Active Orders</p>
+                <h2><%= activeOrders %></h2>
+            </div>
+            <div class="card">
+                <p>Revenue</p>
+                <h2>₹<%= totalRevenue.toLocaleString('en-IN') %></h2>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="dashboard-tabs">
+            <button class="tab-btn active" onclick="showTab('orders')" data-tab="orders">Orders</button>
+            <button class="tab-btn" onclick="showTab('menu')" data-tab="menu">Menu</button>
+        </div>
+
+        <!-- Orders Tab -->
+        <div id="ordersTab" class="tab-content active">
+            <div class="orders-section">
+                <div class="order-header">
+                    <h2>Recent Orders</h2>
+                    <a href="/owner/orders" class="view-all">View All</a>
+                </div>
+                <table class="order-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Items</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% if(!recentOrders || recentOrders.length===0){ %>
+                            <tr><td colspan="6">No order yet</td></tr>
+                        <% } %>
+                        <% recentOrders.forEach(order=> { %>
+                            <tr>
+                                <td>#<%= order._id.toString().slice(-5) %></td>
+                                <td><%= order.customerName || "Customer" %></td>
+                                <td>
+                                    <% order.items.forEach(item=> { %>
+                                        <div><%= item.name %> x<%= item.quantity %></div>
+                                    <% }) %>
+                                </td>
+                                <td>₹<%= order.totalAmount %></td>
+                                <td>
+                                    <span class="status <%= order.status %>"><%= order.status %></span>
+                                </td>
+                                <td>
+                                    <a href="/owner/orders" class="action-btn">Update</a>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Menu Tab -->
+        <div id="menuTab" class="tab-content">
+            <div class="menu-header">
+                <h2>Manage Menu</h2>
+                <button class="btn" onclick="openAddModal()">+ Add Item</button>
+            </div>
+            <div class="menu-grid">
+                <% menuItems.forEach(item=> { %>
+                    <div class="menu-card" data-id="<%= item._id %>">
+                        <div class="card-img">
+                            <% if (item.image) { %>
+                                <img src="/uploads/<%= item.image %>" alt="<%= item.name %>">
+                            <% } else { %>
+                                <div class="img-placeholder">🍽️</div>
+                            <% } %>
+                        </div>
+                        <div class="card-content">
+                            <h3><%= item.name %></h3>
+                            <p class="type <%= item.foodType %>">
+                                <%= item.foodType==='veg' ? '🟢 Veg' : '🔴 Non-Veg' %>
+                            </p>
+                            <p class="price">₹<%= item.price %></p>
+                            <span class="status <%= item.isAvailable ? 'available' : 'hidden' %>">
+                                <%= item.isAvailable ? 'Available' : 'Hidden' %>
+                            </span>
+                            <div class="actions">
+                                <button class="edit" onclick="openModal(
+                                    '<%= item._id %>',
+                                    '<%= item.name.replace(/'/g, "\\'") %>',
+                                    '<%= item.price %>',
+                                    '<%= (item.category||'').replace(/'/g, "\\'") %>',
+                                    '<%= item.foodType %>',
+                                    '<%= item.isAvailable %>'
+                                )">Edit</button>
+                                <form action="/owner/menu/delete/<%= item._id %>" method="POST" style="display:inline">
+                                    <button class="danger">Delete</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                <% }) %>
+            </div>
+        </div>
+
+    <% } %>
+
+</div>
+
+<!-- ADD MODAL — outside all tabs so it's always accessible -->
+<div id="addModal" class="modal">
+    <div class="modal-content">
+        <%- include('../owner/addMenu') %>
+    </div>
+</div>
+
+<!-- EDIT MODAL — outside all tabs -->
+<div id="editModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Edit Item</h3>
+            <span class="close" onclick="closeModal()">×</span>
+        </div>
+        <form id="editForm">
+            <div class="form-group">
+                <label>Item Name</label>
+                <input type="text" name="name" id="editName" required>
+            </div>
+            <div class="form-group">
+                <label>Price</label>
+                <input type="number" name="price" id="editPrice" required>
+            </div>
+            <div class="form-group">
+                <label>Category</label>
+                <input type="text" name="category" id="editCategory">
+            </div>
+            <div class="form-group">
+                <label>Food Type</label>
+                <div class="food-type">
+                    <label><input type="radio" name="foodType" value="veg" id="vegRadio"> Veg</label>
+                    <label><input type="radio" name="foodType" value="non-veg" id="nonVegRadio"> Non-Veg</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label><input type="checkbox" name="isAvailable" id="editAvailable"> Available</label>
+            </div>
+            <div class="modal-actions">
+                <button type="button" onclick="closeModal()">Cancel</button>
+                <button type="submit" class="save-btn">Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="/js/dashboard.js"></script>
+<script src="/js/manageMenu.js"></script>

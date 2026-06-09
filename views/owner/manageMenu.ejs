@@ -1,0 +1,96 @@
+<link rel="stylesheet" href="/css/manageMenu.css">
+<header class="navbar">
+    <h2><%= restaurant?.name %>'s Menu Manager</h2>
+    <a href="/logout" class="logout">Logout</a>
+</header>
+
+<div class="main">
+    <h2>Manage Menu</h2>
+
+    <div class="menu-grid">
+        <% menu.forEach(item => { %>
+            <div class="menu-card" data-id="<%=item._id %>">
+
+                <!-- Image -->
+                <div class="card-img">
+                    <% if (item.image) { %>
+                        <img src="/uploads/<%= item.image %>" alt="<%= item.name %>">
+                    <% } else { %>
+                        <div class="img-placeholder">🍽️</div>
+                    <% } %>
+                </div>
+
+                <!-- Content -->
+                <div class="card-content">
+                    <h3><%= item.name %></h3>
+
+                    <!-- Veg / Non-Veg -->
+                    <p class="type <%= item.foodType %>">
+                        <%= item.foodType === 'veg' ? ' Veg' : ' Non-Veg' %>
+                    </p>
+
+                    <p class="price">₹<%= item.price %></p>
+
+                    <!-- Availability -->
+                    <span class="status <%= item.isAvailable ? 'available' : 'hidden' %>">
+                        <%= item.isAvailable ? 'Available' : 'Hidden' %>
+                    </span>
+
+                    <!-- Buttons -->
+                    <div class="actions">
+                        <button
+                         class="edit"
+                         onclick="openModal(
+                            '<%=item._id%>',
+                              '<%= item.name %>',
+                            '<%= item.price %>',
+                            '<%= item.category %>',
+                            '<%= item.foodType %>',
+                            '<%= item.isAvailable %>'
+                         )"
+                        >Edit</button>
+                         <form action="/owner/menu/delete/<%= item._id %>" method="POST">
+                            <button class="danger">Delete</button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        <% }) %>
+    </div>
+</div>
+<!-- box for edit the menu  -->
+<div id="editModal" class="modal">
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h3>Edit Item</h3>
+            <span class="close" onclick="closeModal()">×</span>
+        </div>
+
+        <form id="editForm" method="POST">
+
+            <input type="text" name="name" id="editName" required>
+            <input type="number" name="price" id="editPrice" required>
+            <input type="text" name="category" id="editCategory">
+
+            <div>
+                <label><input type="radio" name="foodType" value="veg" id="vegRadio"> Veg</label>
+                <label><input type="radio" name="foodType" value="non-veg" id="nonVegRadio"> Non-Veg</label>
+            </div>
+
+            <label>
+                <input type="checkbox" name="isAvailable" id="editAvailable">
+                Available
+            </label>
+
+            <div class="modal-actions">
+                <button type="button" onclick="closeModal()">Cancel</button>
+                <button type="submit" class="save-btn">Save Changes</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<script src="/js/manageMenu.js"></script>

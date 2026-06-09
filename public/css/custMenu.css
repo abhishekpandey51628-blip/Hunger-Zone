@@ -1,0 +1,275 @@
+body {
+    margin: 0;
+    padding: 0;
+    background: #f6f6f6; /* light app-like background */
+    align-items: center;
+    
+}
+
+
+.res-header {
+    text-align: center;
+    padding: 20px;
+}
+
+.res-image {
+    display: block;
+    margin: 0 auto 12px;
+    width: 90%;
+    max-width: 650px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+
+
+
+
+/* ================= REST HEADER ================= */
+
+
+.rest-header h1 {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.rest-header p {
+    color: #666;
+    margin: 6px 0;
+}
+
+.timing {
+    font-size: 13px;
+    color: #999;
+}
+
+/* ---- if restuarnat is closed */
+
+.closed-banner{
+    background: #e23744;
+    color:white;
+    padding:12px;
+    text-align:center;
+    font-weight:bold;
+    border-radius:8px;
+    margin:10px 20px;
+}
+
+.add-btn.disabled {
+    background: gray;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+
+/* ================= FOOD GRID ================= */
+.food-section {
+    padding: 30px 40px;
+}
+
+.food-section h2 {
+    margin-bottom: 20px;
+}
+
+.food-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+/* ================= FOOD CARD ================= */
+.food-card {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.food-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Image */
+.food-card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
+
+.img-placeholder {
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    background: #f2f2f2;
+}
+
+/* Info */
+.food-info {
+    padding: 14px;
+}
+
+.food-info h3 {
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.type {
+    font-size: 13px;
+    color: #777;
+}
+
+.price {
+    color: #e23744;
+    font-weight: 700;
+    margin: 6px 0;
+}
+
+/* Button */
+.food-info button {
+    width: 100%;
+    padding: 8px;
+    background: #e23744;
+    border: none;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.food-info button:hover {
+    background: #c8202d;
+}
+
+
+/* place order */
+
+.cart-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #e23744;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    box-shadow: 0 -4px 10px rgba(0,0,0,0.1);
+    z-index: 999;
+}
+
+.cart-bar.hidden {
+    display: none;
+}
+
+.cart-info {
+    display: flex;
+    flex-direction: column;
+    font-size: 14px;
+}
+
+.cart-bar button {
+    background: white;
+    color: #e23744;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none;
+}
+
+.qty-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.qty-box button {
+    background: #e23744;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* 🔥 CART CONTROL CONTAINER */
+.cart-control {
+    margin-top: 10px;
+}
+
+/* 🔥 ADD BUTTON (cleaner) */
+.add-btn {
+    width: 100%;
+    padding: 8px;
+    background: #e23744;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.add-btn:hover {
+    background: #c8202d;
+}
+
+
+/* 🔥 QTY BOX (modern look) */
+/* 🔥 MODERN QUANTITY STEPPER */
+.qty-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 110px;
+    height: 36px;
+    border: 1.5px solid #e23744;
+    border-radius: 999px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 2px 6px rgba(226, 55, 68, 0.08);
+}
+
+/* + and - buttons */
+.qty-box button {
+    width: 36px;
+    height: 100%;
+    border: none;
+    background: transparent;
+    color: #e23744;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* hover + tap effect */
+.qty-box button:hover {
+    background: #e23744;
+    color: #fff;
+}
+
+/* active press feel */
+.qty-box button:active {
+    transform: scale(0.92);
+}
+
+/* quantity number */
+.qty {
+    flex: 1;
+    text-align: center;
+    font-weight: 600;
+    font-size: 14px;
+    color: #333;
+    user-select: none;
+}

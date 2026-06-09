@@ -1,0 +1,191 @@
+<head>
+    <link rel="stylesheet" href="/css/delivery.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- 🔴 HEADER -->
+    <div class="header">
+        <div class="logo">ZOMATO</div>
+
+        <div class="header-right">
+            <div class="user-info">
+                <i class="fa-solid fa-user"></i>
+                <span>
+                    <%= user?.name %>
+                </span>
+            </div>
+
+            <button id="toggleBtn" class="toggle-btn <%= user?.isAvailable ? '' : 'offline' %>">
+                <%= user?.isAvailable ? 'Online' : 'Offline' %>
+            </button>
+
+            <a href="/auth/logout" class="logout-btn">Logout</a>
+        </div>
+    </div>
+
+    <!-- STATUS BAR -->
+    <div class="status-bar">
+        <div class="status-text">
+            <%= user?.isAvailable ? "You're Online" : "You're Offline" %>
+        </div>
+
+        <label class="switch">
+            <input type="checkbox" id="statusToggle" <%=user?.isAvailable ? "checked" : "" %>>
+            <span class="slider"></span>
+        </label>
+    </div>
+
+
+    <div class="welcome-card">
+        <h1>Welcome, <%= user?.name %>
+        </h1>
+        <p>
+            <%= user?.isAvailable ? "You're ready to accept orders" : "Go online to start receiving orders" %>
+        </p>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="stats-container">
+        <div class="stat-card">
+            <i class="fa-solid fa-box"></i>
+            <h2>
+                <%= totalDeliveries || 0 %>
+            </h2>
+            <p>Total Deliveries</p>
+        </div>
+
+        <div class="stat-card">
+            <i class="fa-solid fa-indian-rupee-sign"></i>
+            <h2>₹<%= totalEarnings || 0 %>
+            </h2>
+            <p>Total Earnings</p>
+        </div>
+    </div>
+
+    <!-- orders -->
+    <div class="orders-section">
+
+        <div class="orders-header">
+            <div>
+                <h2>Active Orders</h2>
+                <p>Manage your ongoing deliveries</p>
+            </div>
+
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <!-- <button class="filter-btn" data-filter="placed">Pending</button>
+                <button class="filter-btn" data-filter="preparing">Accepted</button>
+                <button class="filter-btn" data-filter="out_for_delivert">Picked Up</button> -->
+                <button class="filter-btn" data-filter="delivered">Delivered</button>
+            </div>
+        </div>
+        <% if(orders.length===0) { %>
+            <div class="no-orders">
+                <img src="/images/noDelivery.png" alt="No Orders" widht="250">
+                <h3>No deliveries yet </h3>
+                <p>Relax! Orders will appear here when assigned.</p>
+            </div>
+            <% } else { %>
+
+                <!-- order list -->
+                <% orders.forEach(order=> { %>
+
+                    <div class="order-card" data-id="<%= order._id %>" data-status="<%= order.status || 'pending' %>">
+
+                        <!-- LEFT -->
+                        <div class="order-left">
+                            <h3>Order #<%= order._id.toString().slice(-5) %>
+                            </h3>
+
+                            <p><i class="fa-solid fa-user"></i>
+                                <%= order.customerName || "Customer" %>
+                            </p>
+
+                               <div class="items">
+                                <% order.items.forEach(item=> { %>
+                                    <span>
+                                        <%= item.name %> x<%= item.quantity %>
+                                    </span>
+                                    <% }) %>
+                            </div>
+
+                            <div class="amount">
+                                ₹<%= order.totalAmount %>
+                            </div>
+                        </div>
+
+                        <!-- RIGHT -->
+                        <div class="order-right">
+
+                            <!-- STATUS BADGE -->
+                            <span class="status-badge <%= order.status %>">
+                                <%= order.status %>
+                            </span>
+
+                            <!-- BUTTON -->
+                            <button class="action-btn" data-id="<%= order._id %>">
+                                <% if(order.status==="placed" ){ %>
+                                    Accept Order
+                                    <% } else if(order.status==="preparing" ){ %>
+                                        Pick Order
+                                        <% } else if(order.status==="out_for_delivery" ){ %>
+                                            Deliver Order
+                                            <% } else { %>
+                                                Completed
+                                                <% } %>
+                            </button>
+
+                        </div>
+                    </div>
+
+                    <% }) %>
+                        <%} %>
+
+    </div>
+
+    <script src="/js/delivery.js"></script>
+    <script>
+        document.querySelectorAll(".action-btn").forEach(btn => {
+            btn.addEventListener("click", async function () {
+                const orderId = this.dataset.id;
+
+                const res = await fetch(`/delivery/update-status/${orderId}`, {
+                    method: "POST"
+                });
+
+                const data = await res.json();
+
+                if (data.success) {
+                    location.reload(); // simple and effective
+                }
+            });
+        });
+
+
+        const buttons = document.querySelectorAll(".filter-btn");
+const orders = document.querySelectorAll(".order-card");
+
+buttons.forEach(btn => {
+    btn.addEventListener("click", () => {
+        // remove active class
+        buttons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const filter = btn.dataset.filter;
+
+        orders.forEach(order => {
+            const status = order.dataset.status;
+
+            if (filter === "all" || status === filter) {
+                order.style.display = "flex";
+            } else {
+                order.style.display = "none";
+            }
+        });
+    });
+});
+
+    </script>
+</body>

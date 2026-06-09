@@ -1,0 +1,117 @@
+<link rel="stylesheet" href="/css/profile.css">
+
+<div class="profile-wrapper">
+
+    <!-- Left: Avatar + Quick Info -->
+    <div class="profile-left">
+        <% if (restaurant && restaurant.image) { %>
+            <div class="avatar-circle" style="overflow:hidden;padding:0;">
+                <img src="/uploads/<%= restaurant.image %>" alt="Restaurant" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">
+            </div>
+        <% } else { %>
+        <div class="avatar-circle">
+            <%= user.name.charAt(0).toUpperCase() %>
+        </div>
+        <% } %>
+        <h2 class="profile-name">
+            <%= user.name %>
+        </h2>
+        <p class="profile-role">Restaurant Owner</p>
+        <span class="profile-badge">
+            <% if(restaurant){ %>
+                Restaurant Active
+                <% } else { %>
+                    No Restaurant Yet
+                    <% } %>
+        </span>
+    </div>
+
+    <!-- Right: Info Cards -->
+    <div class="profile-right">
+
+        <!-- Account Info -->
+        <div class="info-card">
+            <div class="info-card-header">
+                <h3>👤 Account Info</h3>
+            </div>
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">Full Name</span>
+                    <span class="info-value">
+                        <%= user.name %>
+                    </span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Email</span>
+                    <span class="info-value">
+                        <%= user.email %>
+                    </span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Role</span>
+                    <span class="info-value capitalize">
+                        <%= user.role %>
+                    </span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Location</span>
+                    <span class="info-value">
+                        <%= user.location || '—' %>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Restaurant Info -->
+        <% if(restaurant){ %>
+            <div class="info-card">
+                <div class="info-card-header">
+                    <h3> Restaurant Info</h3>
+                    <a href="/owner/edit-profile" class="edit-link">Edit</a>
+                </div>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Restaurant Name</span>
+                        <span class="info-value">
+                            <%= restaurant.name %>
+                        </span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Cuisine</span>
+                        <span class="info-value">
+                            <%= restaurant.cuisine %>
+                        </span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Location</span>
+                        <span class="info-value">
+                            <%= restaurant.location %>
+                        </span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Timing</span>
+                        <span class="info-value">
+                            <%= restaurant.openTime %> – <%= restaurant.closeTime %>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <% } else { %>
+                <div class="info-card no-restaurant">
+                    <p>You haven't added a restaurant yet.</p>
+                    <a href="/owner/restaurant/add" class="btn-add">+ Add Restaurant</a>
+                </div>
+                <% } %>
+
+                    <!-- Danger Zone -->
+                    <div class="info-card danger-card">
+                        <div class="info-card-header">
+                            <h3> Account Actions</h3>
+                        </div>
+                        <div class="action-buttons">
+                            <a href="/auth/logout" class="btn-logout">Logout</a>
+                        </div>
+                    </div>
+
+    </div>
+</div>

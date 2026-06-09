@@ -1,0 +1,21 @@
+<head>
+    <link rel="stylesheet" href="/css/addRestaurant.css">
+</head>
+<body>
+    <video autoplay muted loop class="video-bg">
+        <source src="/videos/bgVideo.mp4" type="video/mp4">
+    </video>
+<h2>Add Restaurant</h2>
+<form action="/owner/restaurant/add" method="POST">
+    <input type="text" name="restaurantName" placeholder="Restaurant Name" required>
+    <input type="text" name="location" placeholder="Location" required>
+    <input type="text" name="cuisine" placeholder="Cuisine (e.g. Indian, Chinese)" required>
+    <label>Opening Time</label>
+    <input type="time" name="openTime" required>
+
+    <label>Closing Time</label>
+    <input type="time" name="closeTime" required>
+
+    <button type="submit">Save</button>
+</form>
+</body>

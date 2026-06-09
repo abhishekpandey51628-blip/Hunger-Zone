@@ -1,0 +1,101 @@
+<link rel="stylesheet" href="/css/custMenu.css">
+
+<%- include("../partials/customerNav",{user:user || null}) %>
+
+    <div style="padding: 16px 24px 0; display:flex; align-items:center; gap:12px;">
+        <a href="javascript:history.back()"
+            style="background:#f5f5f5;padding:7px 16px;border-radius:20px;text-decoration:none;color:#333;font-size:13px;">←
+            Back</a>
+        <a href="/"
+            style="background:#fff;border:1px solid #eee;padding:7px 16px;border-radius:20px;text-decoration:none;color:#e23744;font-size:13px;">Home</a>
+    </div>
+    <div class="res-header">
+        <% if (restaurant.image) { %>
+            <img class="res-image" src="/uploads/<%= restaurant.image %>" alt="<%= restaurant.name %>">
+            <% } %>
+                <h1>
+                    <%= restaurant.name %>
+                </h1>
+                <p>
+                    <%= restaurant.cuisine %> • <%= restaurant.location %>
+                </p>
+                <span class="timing">
+                    <%= restaurant.openTime %> – <%= restaurant.closeTime %>
+                </span>
+    </div>
+
+    <% if (!finalStatus) { %>
+        <div class="closed-banner">
+            Restaurant is currently closed
+        </div>
+        <% } %>
+
+            <section class="food-section">
+                <h2>Menu</h2>
+
+                <% if(menu.length===0){ %>
+                    <p class="empty">No items available</p>
+                    <% } else { %>
+
+                        <div class="food-grid">
+
+                            <% menu.forEach(function(item){ %>
+
+                                <div class="food-card">
+
+                                    <!-- Image -->
+                                    <% if(item.image){ %>
+                                        <img src="/uploads/<%= item.image %>">
+                                        <% } else { %>
+                                            <div class="img-placeholder">dekho</div>
+                                            <% } %>
+
+                                                <div class="food-info">
+                                                    <h3>
+                                                        <%= item.name %>
+                                                    </h3>
+
+                                                    <p class="type">
+                                                        <%= item.foodType==="veg" ? " Veg" : " Non-Veg" %>
+                                                    </p>
+
+                                                    <p class="price">₹<%= item.price %>
+                                                    </p>
+
+                                                    <div class="cart-control" data-id="<%= item._id %>"
+                                                        data-price="<%= item.price %>">
+
+                                                        <% if (!finalStatus) { %>
+                                                            <button type="button" class="add-btn disabled" disabled>Closed</button>
+                                                            <% } else { %>
+                                                                <button type="button" class="add-btn">Add</button>
+                                                                <% } %>
+
+                                                                    <div class="qty-box hidden">
+                                                                        <button type="button" class="minus-btn">-</button>
+                                                                        <span class="qty">1</span>
+                                                                        <button type="button" class="plus-btn">+</button>
+                                                                    </div>
+
+                                                    </div>
+                                                </div>
+
+                                </div>
+
+                                <% }) %>
+
+                        </div>
+
+                        <% } %>
+            </section>
+
+            <div id="cart-bar" class="cart-bar hidden">
+                <div class="cart-info">
+                    <span id="cart-count"></span>
+                    <span id="cart-total"></span>
+                </div>
+                <button onclick="goToCart()">Place Order</button>
+            </div>
+            <script src="/js/toast.js"></script>
+            <script src="/js/cart.js"></script>
+            <script src="/js/custMenu.js"></script>
